@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<script>(()=>{let t="night";try{t=localStorage.getItem("toh2-theme")||"night"}catch(e){}document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 
@@ -35,9 +36,14 @@
     <a href="#occasions">Occasions</a>
     <a href="#hall">The hall</a>
     <a href="#menu">Menu</a>
+    <a href="#bill">Estimate</a>
     <a href="#evenings">Evenings</a>
   </nav>
   <a class="btn btn-line top-cta" href="#enquire">Enquire</a>
+  <div class="cord" data-cord>
+    <span class="cord-chain" aria-hidden="true"></span>
+    <button class="cord-pull" type="button" data-cord-pull aria-label="Switch to day mode"><svg viewBox="-6 -6 112 152" aria-hidden="true"><use href="#arch"/></svg></button>
+  </div>
   <button class="menu-btn" aria-expanded="false" aria-controls="sheet" data-menu><span></span><span></span><b>Menu</b></button>
 </header>
 
@@ -46,8 +52,9 @@
     <a href="#occasions"><i>01</i>Occasions</a>
     <a href="#hall"><i>02</i>The hall</a>
     <a href="#menu"><i>03</i>Menu</a>
-    <a href="#evenings"><i>04</i>Evenings</a>
-    <a href="#enquire"><i>05</i>Enquire</a>
+    <a href="#bill"><i>04</i>Estimate</a>
+    <a href="#evenings"><i>05</i>Evenings</a>
+    <a href="#enquire"><i>06</i>Enquire</a>
   </nav>
   <p class="cap">Mumbai · Pune · Open daily, noon to 1 am</p>
 </div>
@@ -83,6 +90,23 @@
   </div>
 </section>
 
+
+<!-- TEMP STOCK MEDIA: Pexels / Unsplash free licence, for the client preview only. -->
+<section class="cine" aria-label="A wedding night in motion" data-cine>
+  <div class="cine-stick">
+    <div class="cine-frame" data-cine-frame>
+      <video muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1757017199822-beab923a1afc?w=1600&q=80&auto=format&fit=crop"
+        data-src="https://videos.pexels.com/video-files/29766220/12791757_1280_720_25fps.mp4"
+        data-src-hd="https://videos.pexels.com/video-files/29766220/12791758_1920_1080_25fps.mp4"></video>
+    </div>
+    <p class="cap cine-k" data-cine-k>A night in motion</p>
+    <div class="cine-t" data-cine-t>
+      <p class="cap">Weddings · Receptions · Sangeet</p>
+      <h2 class="display display-sm">Every ritual,<br><em>given its moment.</em></h2>
+    </div>
+  </div>
+</section>
+
 <!-- ============ OCCASIONS ============ -->
 <section class="occasions" id="occasions">
   <div class="wrap">
@@ -91,6 +115,7 @@
       <h2 class="h2 reveal">Six ways <em>to take the hall.</em></h2>
     </div>
     <ol class="index" data-index><!-- from main.js --></ol>
+    <figure class="peek" data-peek aria-hidden="true"><img alt=""></figure>
   </div>
 </section>
 
@@ -152,9 +177,55 @@
       <p class="cap idx">(04) The dastarkhwan</p>
       <h2 class="h2 reveal">Three menus, <em>priced per guest.</em></h2>
     </div>
+    <div class="kitchen">
+      <figure class="arch reveal"><img src="https://images.unsplash.com/photo-1742281257687-092746ad6021?w=800&q=80&auto=format&fit=crop" alt="A full thali with dal, sabzi and rice" loading="lazy" decoding="async"></figure>
+      <figure class="arch arch-tall reveal" style="--d:.1"><video muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1728910156510-77488f19b152?w=800&q=80&auto=format&fit=crop" data-lazy-video data-src="https://videos.pexels.com/video-files/26852816/12021931_1280_720_30fps.mp4"></video></figure>
+      <figure class="arch reveal" style="--d:.2"><img src="https://images.unsplash.com/photo-1589778655375-3e622a9fc91c?w=800&q=80&auto=format&fit=crop" alt="A brass thali with naan, curries and dessert" loading="lazy" decoding="async"></figure>
+    </div>
     <div class="card-menu reveal">
       <div class="menu-cols" data-menu-cols><!-- from main.js --></div>
       <p class="cap menu-note">Sample prices · taxes extra · final menu set at your tasting</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ BILL / PRINTER ============ -->
+<section class="bill" id="bill">
+  <div class="wrap bill-grid">
+    <div class="bill-copy">
+      <p class="cap idx">(05) The bill</p>
+      <h2 class="h2 reveal">Know the number <em>before the tasting.</em></h2>
+      <p class="body reveal">Choose a menu, a guest count and the extras. Our printer prints an approximate bill you can send to the family group.</p>
+
+      <div class="est reveal">
+        <div class="est-row">
+          <span class="cap">Menu</span>
+          <div class="seg" role="radiogroup" aria-label="Menu" data-tier></div>
+        </div>
+        <label class="range est-row">
+          <span class="cap">Guests</span>
+          <output data-b-out>180</output>
+          <input type="range" min="20" max="600" step="10" value="180" data-b-guests aria-label="Guests for the estimate">
+        </label>
+        <fieldset class="adds" data-adds><legend class="cap">Extras</legend></fieldset>
+      </div>
+    </div>
+
+    <div class="printer-col reveal">
+      <div class="printer" data-printer>
+        <div class="pr-top"><span class="pr-led" data-led></span><span class="cap">TOH · Thermal 80</span></div>
+        <div class="pr-mouth"><span></span></div>
+        <div class="paper-clip" data-clip>
+          <div class="paper" data-paper aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="pr-act">
+        <button class="btn btn-solid" type="button" data-print>Print the bill</button>
+        <a class="btn btn-line" href="#" target="_blank" rel="noopener" data-share>Send on WhatsApp</a>
+        <button class="btn btn-ghost" type="button" data-to-enq>Use in enquiry</button>
+      </div>
+      <p class="cap pr-hint" data-pr-hint>Drag the bill down to tear it off</p>
     </div>
   </div>
 </section>
@@ -164,7 +235,7 @@
   <div class="wrap">
     <div class="head head-row">
       <div>
-        <p class="cap idx">(05) Evenings</p>
+        <p class="cap idx">(06) Evenings</p>
         <h2 class="h2 reveal">On stage <em>next.</em></h2>
       </div>
       <p class="body reveal">Public nights with dinner on the table. Seats are limited and go to WhatsApp first.</p>
@@ -189,7 +260,7 @@
 <section class="process" aria-labelledby="procT">
   <div class="wrap">
     <div class="head">
-      <p class="cap idx">(06) How it runs</p>
+      <p class="cap idx">(07) How it runs</p>
       <h2 class="h2 reveal" id="procT">Four meetings. <em>Then you just show up.</em></h2>
     </div>
     <ol class="steps" data-steps>
@@ -206,7 +277,7 @@
   <canvas class="jaali jaali-quiet" data-jaali data-quiet aria-hidden="true"></canvas>
   <div class="wrap enq-grid">
     <div>
-      <p class="cap idx">(07) Enquire</p>
+      <p class="cap idx">(08) Enquire</p>
       <h2 class="display display-sm reveal">Tell us <em>the date.</em></h2>
       <p class="body reveal">We reply within the hour, noon to midnight. Your enquiry opens in WhatsApp, ready to send.</p>
     </div>
@@ -245,6 +316,6 @@
   <div class="wrap foot-base cap"><span>© 2026 Taste of Hindustan</span><span>Made in Mumbai &amp; Pune</span></div>
 </footer>
 
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>

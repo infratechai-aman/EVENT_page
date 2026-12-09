@@ -384,11 +384,27 @@
     addEventListener("resize", setEmit);
   }
 
+  /* ---------------- Reel: video loads and plays only while on screen ---------------- */
+  $$("[data-reel]").forEach(fig => {
+    const v = $("video", fig), snd = $(".reel-sound", fig);
+    let loaded = false;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!loaded) { v.src = innerWidth > 1200 && devicePixelRatio > 1 ? v.dataset.srcHd : v.dataset.src; loaded = true; }
+        if (!RM) v.play().catch(() => {});
+      } else v.pause();
+    }, { threshold: .25 }).observe(fig);
+    snd.addEventListener("click", () => {
+      v.muted = !v.muted; snd.setAttribute("aria-pressed", !v.muted);
+      snd.setAttribute("aria-label", v.muted ? "Turn sound on" : "Turn sound off"); if (!v.muted) v.play();
+    });
+  });
+
   /* ---------------- Venues ---------------- */
   const MAXCAP = 600;
   $("[data-venues]").innerHTML = C.outlets.map((o, i) => `
     <article class="venue rv" style="--d:${i * .1}">
-      <div class="ph"><span>PHOTO · ${o.name} (exterior / hall)</span></div>
+      ${o.photo ? `<div class="ph ph-img"><img src="https://images.unsplash.com/photo-${o.photo}?w=1000&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-${o.photo}?w=600&q=80&auto=format&fit=crop 600w, https://images.unsplash.com/photo-${o.photo}?w=1200&q=80&auto=format&fit=crop 1200w" sizes="(max-width:900px) 100vw, 50vw" alt="${o.name}" loading="lazy" decoding="async"></div>` : `<div class="ph"><span>PHOTO · ${o.name} (exterior / hall)</span></div>`}
       <div class="venue-in">
         <h3>${o.city}</h3>
         <p class="area"><svg><use href="#i-pin"/></svg>${o.area}</p>

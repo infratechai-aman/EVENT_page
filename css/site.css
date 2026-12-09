@@ -591,3 +591,27 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
 .ph-card.rv:not(.in-view) .ph{transform:scale(1.12)}
 .sec-head,[data-sp]{will-change:auto}
 @media (prefers-reduced-motion:reduce){.scene.wipe{clip-path:none}.scene.wipe .stage{scale:1}}
+
+/* temp stock photos + reel */
+.ph-img{padding:0;background:#0e1418;overflow:hidden}
+.ph-img img{width:100%;height:100%;object-fit:cover;display:block}
+.reel{padding:clamp(20px,4vw,60px) 0 clamp(60px,8vw,110px)}
+.reel-frame{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:21/9;background:#0b131b;box-shadow:var(--shadow);isolation:isolate}
+.reel-v{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 9s linear}
+.reel-frame.in-view .reel-v{transform:scale(1)}
+.reel-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,16,.78) 0%,rgba(8,12,16,.25) 45%,transparent 70%),linear-gradient(0deg,rgba(8,12,16,.55),transparent 40%);pointer-events:none}
+.reel-cap{position:absolute;left:clamp(22px,4vw,64px);bottom:clamp(22px,4vw,56px);z-index:2;color:#f7f2e8;max-width:min(560px,70%);margin:0}
+.reel-cap .eyebrow{color:#f3cf7a}
+.reel-t{font-weight:700;font-size:clamp(28px,3.6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 0;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.reel-t em{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;color:#f3cf7a}
+.reel-sound{position:absolute;right:20px;bottom:20px;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid rgba(247,242,232,.35);background:rgba(8,12,16,.45);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.reel-sound span{width:3px;height:6px;background:#f3cf7a;border-radius:2px}
+.reel-sound[aria-pressed=true] span{animation:eq .9s ease-in-out infinite}
+.reel-sound[aria-pressed=true] span:nth-child(2){animation-delay:.2s}
+.reel-sound[aria-pressed=true] span:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:18px}}
+@media (max-width:900px){
+  .reel-frame{aspect-ratio:4/5;border-radius:22px}
+  .reel-frame::after{background:linear-gradient(0deg,rgba(8,12,16,.85) 0%,rgba(8,12,16,.2) 55%,transparent)}
+  .reel-cap{max-width:85%}
+}

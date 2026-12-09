@@ -32,3 +32,10 @@ Swap paths in `js/config.js` (`media`, `outlets`, `shows`, `pricing`, `testimoni
 ## Tech follow-ups
 - Self-host fonts (Outfit, Cormorant Garamond, Playfair Display) as woff2 for offline use.
 - Enquiry form sends via WhatsApp only; add a backend or form service if email leads are needed.
+
+## TEMP stock media (client preview only, replace before launch)
+Free-licence stock hot-linked from Unsplash (images.unsplash.com) and Pexels (videos.pexels.com).
+Swap these for the client's own photos and footage once they share them.
+- Site 1: portfolio cards and venue photos (`index.html`, `js/config.js` outlet `photo`), wedding video reel (`.reel`).
+- Site 2: arch video (`.cine`), kitchen strip (`.kitchen`), occasion and show photos (`img:` keys in `site2/js/main.js`).
+Search for `TEMP` and `unsplash`/`pexels` to find every one.

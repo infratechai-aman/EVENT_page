@@ -33,8 +33,10 @@ window.TOH = {
 
   /* ---------- Outlets (all TBC) ---------- */
   outlets: [
-    { id: "mumbai", city: "Mumbai", name: "Taste of Hindustan, Mumbai", area: "Area TBC", seated: 220, standing: 350, theatre: 260, spaces: ["Darbar Hall", "Courtyard", "Private Dining"], sample: true },
-    { id: "pune",   city: "Pune",   name: "Taste of Hindustan, Pune",   area: "Area TBC", seated: 160, standing: 250, theatre: 180, spaces: ["Sheesh Mahal Hall", "Terrace", "Chef's Table"], sample: true }
+    { id: "mumbai", city: "Mumbai", name: "Taste of Hindustan, Mumbai", area: "Area TBC", seated: 220, standing: 350, theatre: 260, spaces: ["Darbar Hall", "Courtyard", "Private Dining"], sample: true,
+      photo: "1712314947761-a8d718bd8c32" /* TEMP Unsplash stock, replace with the real hall */ },
+    { id: "pune",   city: "Pune",   name: "Taste of Hindustan, Pune",   area: "Area TBC", seated: 160, standing: 250, theatre: 180, spaces: ["Sheesh Mahal Hall", "Terrace", "Chef's Table"], sample: true,
+      photo: "1519167758481-83f550bb49b3" /* TEMP Unsplash stock */ }
   ],
 
   /* ---------- Public shows (sample until real line-up) ---------- */

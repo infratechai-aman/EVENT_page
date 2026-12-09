@@ -10,15 +10,17 @@
   const WHATSAPP = ""; // client number, digits only with country code, e.g. 9198XXXXXXXX
   const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
   const inr = n => "₹" + n.toLocaleString("en-IN");
+  // TEMP stock photos (Unsplash, free licence) for the client preview
+  const pic = (id, w = 900) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
 
   /* ================= content (samples until the client confirms) ================= */
   const OCCASIONS = [
-    { t: "Weddings", m: "80–500 guests · from ₹1,200 pp", d: "Receptions, sangeet, mehendi and roka. Floral mandap, a stage for the couple and a live dum biryani counter.", f: [["Seated", "up to 300"], ["Stage", "included"], ["Décor", "floral, by theme"]] },
-    { t: "Birthdays", m: "20–200 guests · from ₹1,200 pp", d: "First birthdays to milestone sixtieths. The cake moment, a playlist that's yours and a menu the kids will eat too.", f: [["Seated", "up to 200"], ["Cake", "custom, in-house"], ["Kids' menu", "on request"]] },
-    { t: "Corporate", m: "30–400 guests · GST invoice", d: "Award nights, offsites, launches and team dinners. AV, stage and a run of show your HR team can sign off in one read.", f: [["Theatre", "up to 360"], ["AV", "screen, mics, sound"], ["Billing", "GST invoice"]] },
-    { t: "Live shows", m: "Book an act or a seat", d: "Stand-up, ghazal and open mic. Book a performer for your party, or bring the group to a public night.", f: [["Format", "public or private"], ["Acts", "comedy, ghazal, poetry"], ["Seats", "from ₹299"]] },
-    { t: "Festive feasts", m: "Diwali · Eid · New Year", d: "Set menus for families and offices across Diwali, Eid, iftar, Holi and New Year's Eve, with the hall dressed for the day.", f: [["Menus", "set, per guest"], ["Iftar", "daily in Ramzan"], ["Hampers", "on request"]] },
-    { t: "Private dining", m: "8–40 guests · chef's table", d: "Proposals, kitty parties and family get-togethers in a private room, with the chef cooking for your table.", f: [["Guests", "8 to 40"], ["Room", "private, by booking"], ["Menu", "chef's choice"]] }
+    { t: "Weddings", img: "1587271407850-8d438ca9fdf2", m: "80–500 guests · from ₹1,200 pp", d: "Receptions, sangeet, mehendi and roka. Floral mandap, a stage for the couple and a live dum biryani counter.", f: [["Seated", "up to 300"], ["Stage", "included"], ["Décor", "floral, by theme"]] },
+    { t: "Birthdays", img: "1741969494307-55394e3e4071", m: "20–200 guests · from ₹1,200 pp", d: "First birthdays to milestone sixtieths. The cake moment, a playlist that's yours and a menu the kids will eat too.", f: [["Seated", "up to 200"], ["Cake", "custom, in-house"], ["Kids' menu", "on request"]] },
+    { t: "Corporate", img: "1768508950719-4d76978fdf44", m: "30–400 guests · GST invoice", d: "Award nights, offsites, launches and team dinners. AV, stage and a run of show your HR team can sign off in one read.", f: [["Theatre", "up to 360"], ["AV", "screen, mics, sound"], ["Billing", "GST invoice"]] },
+    { t: "Live shows", img: "1728674115193-6febdf9fe365", m: "Book an act or a seat", d: "Stand-up, ghazal and open mic. Book a performer for your party, or bring the group to a public night.", f: [["Format", "public or private"], ["Acts", "comedy, ghazal, poetry"], ["Seats", "from ₹299"]] },
+    { t: "Festive feasts", img: "1577083753695-e010191bacb5", m: "Diwali · Eid · New Year", d: "Set menus for families and offices across Diwali, Eid, iftar, Holi and New Year's Eve, with the hall dressed for the day.", f: [["Menus", "set, per guest"], ["Iftar", "daily in Ramzan"], ["Hampers", "on request"]] },
+    { t: "Private dining", img: "1536392706976-e486e2ba97af", m: "8–40 guests · chef's table", d: "Proposals, kitty parties and family get-togethers in a private room, with the chef cooking for your table.", f: [["Guests", "8 to 40"], ["Room", "private, by booking"], ["Menu", "chef's choice"]] }
   ];
   const TIERS = [
     { t: "Classic", p: 1200, c: [["Starters", "Two, from the tandoor"], ["Mains", "Three, with dal makhani"], ["Breads & rice", "Butter naan, jeera rice"], ["Dessert", "Gulab jamun"]] },
@@ -26,10 +28,10 @@
     { t: "Shahi", p: 2600, c: [["Starters", "Six, with a live kebab counter"], ["Mains", "Six, with nalli nihari"], ["Breads & rice", "Live tandoor, two biryanis"], ["Dessert", "Three, with shahi tukda"], ["Welcome", "Sherbet and chaat counter"]] }
   ];
   const SHOWS = [
-    { d: "2027-01-08T21:00", kind: "Stand-up comedy", t: "Laugh Darbar: Friday Night Stand-up", city: "Mumbai", price: 599, left: 18 },
-    { d: "2027-01-16T20:30", kind: "Ghazal night", t: "Shaam-e-Ghazal with live harmonium", city: "Pune", price: 899 },
-    { d: "2027-01-22T20:00", kind: "Open mic", t: "Open Mic: Poetry & Shayari", city: "Mumbai", price: 299 },
-    { d: "2027-02-05T19:00", kind: "Screening", t: "Match night on the big screen", city: "Pune", price: 0 }
+    { d: "2027-01-08T21:00", kind: "Stand-up comedy", img: "1527224857830-43a7acc85260", t: "Laugh Darbar: Friday Night Stand-up", city: "Mumbai", price: 599, left: 18 },
+    { d: "2027-01-16T20:30", kind: "Ghazal night", img: "1580188928585-0ef5c1a5c4dd", t: "Shaam-e-Ghazal with live harmonium", city: "Pune", price: 899 },
+    { d: "2027-01-22T20:00", kind: "Open mic", img: "1641903806973-17eaf2d2634f", t: "Open Mic: Poetry & Shayari", city: "Mumbai", price: 299 },
+    { d: "2027-02-05T19:00", kind: "Screening", img: "1764255510960-deee566a91f0", t: "Match night on the big screen", city: "Pune", price: 0 }
   ];
   const HALLS = {
     mumbai: { name: "Mumbai, Sheesh Mahal hall", cap: { rounds: 240, theatre: 360, cocktail: 500 } },
@@ -93,8 +95,10 @@
       this.w = w; this.h = h; this.d = d;
       for (const c of [this.cv, this.tmp]) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
       this.s = clamp(Math.round(w / (w < 700 ? 4.2 : 9)), 70, 150);
-      this.dim = this.pattern("rgba(236,229,216,.075)", 1);
-      this.lit = this.pattern("rgba(232,201,146,1)", 1.25);
+      const cs = getComputedStyle(document.documentElement);
+      this.air = cs.getPropertyValue("--j-air").trim() || "rgba(201,164,106,.16)";
+      this.dim = this.pattern(cs.getPropertyValue("--j-dim").trim() || "rgba(236,229,216,.075)", 1);
+      this.lit = this.pattern(cs.getPropertyValue("--j-lit").trim() || "rgba(232,201,146,1)", 1.25);
     }
     pattern(col, lw) {
       const { w, h, s, d } = this, c = document.createElement("canvas");
@@ -139,7 +143,7 @@
       g.setTransform(d, 0, 0, d, 0, 0);
       // warm air around the flame
       const air = g.createRadialGradient(x, y, 0, x, y, L * 1.1);
-      air.addColorStop(0, "rgba(201,164,106,.16)"); air.addColorStop(1, "rgba(201,164,106,0)");
+      air.addColorStop(0, this.air); air.addColorStop(1, "rgba(201,164,106,0)");
       g.fillStyle = air; g.fillRect(0, 0, w, h);
       // brass lines inside the light
       tg.setTransform(1, 0, 0, 1, 0, 0); tg.globalCompositeOperation = "source-over"; tg.clearRect(0, 0, w * d, h * d);
@@ -186,6 +190,7 @@
       <div class="row-body" id="occ-${i}" role="region"><div>
         <div class="row-in">
           <span></span>
+          <figure class="row-fig"><img src="${pic(o.img, 700)}" alt="" loading="lazy" decoding="async"></figure>
           <div><p>${o.d}</p><a class="btn btn-line" href="#enquire" data-occ="${o.t}">Enquire for ${o.t.toLowerCase()}</a></div>
           <ul>${o.f.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("")}</ul>
         </div>
@@ -295,6 +300,7 @@
     const msg = `Hi Taste of Hindustan, I'd like seats for "${s.t}" on ${d.getDate()} ${MON[d.getMonth()]} in ${s.city}.`;
     return `<li class="show reveal" style="--d:${i * .08}">
       <p class="date">${d.getDate()}<small>${MON[d.getMonth()]} · ${DAY[d.getDay()]}</small></p>
+      <figure class="thumb"><img src="${pic(s.img, 500)}" alt="" loading="lazy" decoding="async"></figure>
       <div><p class="cap kind">${s.kind}</p><h3>${s.t}</h3></div>
       <div class="meta"><span class="cap">${s.city} · ${hh}:${mm} ${d.getHours() >= 12 ? "PM" : "AM"}</span><span class="cap">${s.price ? inr(s.price) : "Free entry"}</span>${s.left ? `<span class="cap left">${s.left} seats left · sample</span>` : ""}</div>
       <div class="act"><a class="btn btn-line" href="${wa(msg)}" target="_blank" rel="noopener">Reserve</a></div>
@@ -324,12 +330,165 @@
     Object.entries(need).forEach(([k, ok]) => { const el = form.elements[k], good = ok(f.get(k) || ""); el.closest(".f").classList.toggle("bad", !good); if (!good) bad.push(el); });
     if (bad.length) { msg.textContent = "Please add your name, phone and occasion."; bad[0].focus(); return; }
     const city = $("[data-fcity] [aria-checked=true]").dataset.v, date = f.get("date"), guests = f.get("guests");
-    const text = [`Hi Taste of Hindustan, I'm ${f.get("name").trim()}.`, `Occasion: ${f.get("type")}`, `City: ${city}`, date && `Date: ${new Date(date).toDateString()}`, guests && `Guests: ${guests}`, `Phone: ${f.get("phone").trim()}`].filter(Boolean).join("\n");
+    const text = [`Hi Taste of Hindustan, I'm ${f.get("name").trim()}.`, `Occasion: ${f.get("type")}`, `City: ${city}`, date && `Date: ${new Date(date).toDateString()}`, guests && `Guests: ${guests}`, `Phone: ${f.get("phone").trim()}`, form.dataset.est && `\n${form.dataset.est.replace(/^Hi Taste of Hindustan, /, "")}`].filter(Boolean).join("\n");
     window.open(wa(text), "_blank", "noopener");
     msg.textContent = "Opening WhatsApp with your details.";
   });
   $("[name=date]").min = new Date().toISOString().slice(0, 10);
   $("[name=date]").addEventListener("change", e => e.target.nextElementSibling.classList.add("up"));
+
+
+  /* ================= day / night pull cord ================= */
+  const root = document.documentElement, cord = $("[data-cord]"), pull = $("[data-cord-pull]");
+  const metaTheme = $('meta[name="theme-color"]');
+  const syncCord = () => {
+    const day = root.dataset.theme === "day";
+    pull.setAttribute("aria-label", day ? "Switch to night mode" : "Switch to day mode");
+    metaTheme.content = day ? "#f2ece1" : "#0a0908";
+  };
+  const applyTheme = (t, x, y) => {
+    const go = () => { root.dataset.theme = t; try { localStorage.setItem("toh2-theme", t); } catch (e) {} syncCord(); jaalis.forEach(j => j.resize()); };
+    if (document.startViewTransition && !RM) {
+      root.style.setProperty("--cx", x + "px"); root.style.setProperty("--cy", y + "px");
+      root.style.setProperty("--cr", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40 + "px");
+      document.startViewTransition(go);
+    } else go();
+  };
+  const toggle = () => {
+    const r = pull.getBoundingClientRect();
+    cord.classList.remove("swing"); void cord.offsetWidth; cord.classList.add("swing");
+    if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(12);
+    applyTheme(root.dataset.theme === "day" ? "night" : "day", r.left + r.width / 2, r.top + r.height / 2);
+  };
+  let y0 = null, moved = 0;
+  pull.addEventListener("pointerdown", e => { y0 = e.clientY; moved = 0; cord.classList.add("drag"); pull.setPointerCapture(e.pointerId); });
+  pull.addEventListener("pointermove", e => { if (y0 == null) return; moved = clamp(e.clientY - y0, 0, 70); cord.style.setProperty("--pull", moved + "px"); });
+  const release = () => { if (y0 == null) return; y0 = null; cord.classList.remove("drag"); cord.style.setProperty("--pull", "0px"); if (moved > 24) toggle(); };
+  pull.addEventListener("pointerup", release); pull.addEventListener("pointercancel", release);
+  pull.addEventListener("click", e => { if (moved > 24) return; toggle(); });
+  pull.addEventListener("keydown", e => { if (e.key === "ArrowDown") { e.preventDefault(); toggle(); } });
+  syncCord();
+
+  /* ================= lazy videos: load near the screen, play only when visible ================= */
+  const vidIO = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) {
+      if (!v.src) v.src = (v.dataset.srcHd && innerWidth > 1200 && devicePixelRatio > 1) ? v.dataset.srcHd : v.dataset.src;
+      if (!RM) v.play().catch(() => {});
+    } else if (v.src) v.pause();
+  }), { rootMargin: "200px 0px" });
+  $$("video[data-src]").forEach(v => vidIO.observe(v));
+
+  /* ================= cinematic arch: opens to full screen as you scroll ================= */
+  const cine = $("[data-cine]"), cFrame = $("[data-cine-frame]"), cT = $("[data-cine-t]"), cK = $("[data-cine-k]"), cV = $("video", cFrame);
+  let cp = 0;
+  function cineTick() {
+    const r = cine.getBoundingClientRect(), vh = innerHeight, vw = innerWidth;
+    if (r.bottom > 0 && r.top < vh) {
+      const tgt = RM ? 1 : clamp(-r.top / (r.height - vh) * 1.35, 0, 1);
+      cp = lerp(cp, tgt, .12);
+      const e = cp < .5 ? 4 * cp * cp * cp : 1 - Math.pow(-2 * cp + 2, 3) / 2;
+      const aw = vw < 760 ? vw * .62 : Math.min(vw * .3, 440), ah = Math.min(vh * .62, aw * 1.5);
+      const sx = (vw - aw) / 2 * (1 - e), top = ((vh - ah) / 2 + vh * .04) * (1 - e), bot = ((vh - ah) / 2 - vh * .04) * (1 - e), rad = aw / 2 * (1 - e);
+      cFrame.style.clipPath = `inset(${top.toFixed(1)}px ${sx.toFixed(1)}px ${Math.max(0, bot).toFixed(1)}px ${sx.toFixed(1)}px round ${rad.toFixed(1)}px ${rad.toFixed(1)}px 0 0)`;
+      cFrame.style.setProperty("--vs", (1.18 - e * .18).toFixed(4));
+      cFrame.style.setProperty("--sh", clamp((e - .55) / .35, 0, 1).toFixed(3));
+      const tp = clamp((e - .7) / .3, 0, 1);
+      cT.style.opacity = tp.toFixed(3); cT.style.transform = `translateY(${((1 - tp) * 30).toFixed(1)}px)`;
+      cK.style.opacity = (1 - clamp(e / .3, 0, 1)).toFixed(3);
+    }
+    requestAnimationFrame(cineTick);
+  }
+  requestAnimationFrame(cineTick);
+
+  /* ================= occasions: photo follows the cursor ================= */
+  const peek = $("[data-peek]"), peekImg = $("img", peek);
+  if (FINE) {
+    let px = 0, py = 0, tx = 0, ty = 0, on = false;
+    $$(".row", idx).forEach((row, i) => {
+      row.addEventListener("pointerenter", () => { peekImg.src = pic(OCCASIONS[i].img, 600); peek.classList.add("on"); on = true; });
+      row.addEventListener("pointerleave", () => { peek.classList.remove("on"); on = false; });
+    });
+    addEventListener("pointermove", e => { tx = e.clientX + 40; ty = e.clientY - 180; }, { passive: true });
+    const pk = () => { px = lerp(px, tx, .14); py = lerp(py, ty, .14); if (on || peek.classList.contains("on")) peek.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) rotate(${clamp((tx - px) * .04, -6, 6).toFixed(2)}deg)`; requestAnimationFrame(pk); };
+    requestAnimationFrame(pk);
+  }
+
+  /* ================= the bill: a thermal printer ================= */
+  const BASE = 25000, RANGE = .1, ROUND = 1000;
+  const ADDS = [
+    { id: "decor", t: "Floral décor & stage", p: 45000 },
+    { id: "dj", t: "DJ & sound", p: 18000 },
+    { id: "photo", t: "Photo + video", p: 30000 },
+    { id: "live", t: "Live kebab counter", pp: 250 },
+    { id: "act", t: "Ghazal or comedy act", p: 50000 },
+    { id: "cake", t: "Custom cake", p: 8000 }
+  ];
+  const tierSeg = $("[data-tier]"), bG = $("[data-b-guests]"), bOut = $("[data-b-out]"), addsEl = $("[data-adds]");
+  const paper = $("[data-paper]"), clip = $("[data-clip]"), led = $("[data-led]"), share = $("[data-share]");
+  tierSeg.innerHTML = TIERS.map((t, i) => `<button type="button" role="radio" aria-checked="${i === 1}" data-v="${i}">${t.t}</button>`).join("");
+  addsEl.insertAdjacentHTML("beforeend", ADDS.map(a => `<label class="add"><input type="checkbox" value="${a.id}"${a.id === "decor" ? " checked" : ""}><span class="bx"></span><b>${a.t}</b><small>${a.pp ? inr(a.pp) + " pp" : inr(a.p)}</small></label>`).join(""));
+  const bs = { tier: 1, g: 180 };
+  const roundK = n => Math.round(n / ROUND) * ROUND;
+  const calc = () => {
+    const t = TIERS[bs.tier], lines = [["Hall & service", BASE], [`${t.t} menu × ${bs.g}`, t.p * bs.g]];
+    $$("input:checked", addsEl).forEach(i => { const a = ADDS.find(x => x.id === i.value); lines.push([a.t + (a.pp ? ` × ${bs.g}` : ""), a.pp ? a.pp * bs.g : a.p]); });
+    const sub = lines.reduce((s, l) => s + l[1], 0);
+    return { t, lines, sub, lo: roundK(sub * (1 - RANGE)), hi: roundK(sub * (1 + RANGE)) };
+  };
+  let printed = false, busy = false;
+  const today = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  const fill = () => {
+    const e = calc();
+    paper.innerHTML = `
+      <p class="c b">TASTE OF HINDUSTAN</p><p class="c s">Private events · estimate<br>${today}</p><hr>
+      ${e.lines.map(([k, v]) => `<p class="r"><span>${k}</span><span>${inr(v)}</span></p>`).join("")}
+      <p class="r s"><span>${inr(e.t.p)} per guest</span><span></span></p><hr>
+      <p class="r"><span>Subtotal</span><span>${inr(e.sub)}</span></p>
+      <p class="r tot"><span>Approx.</span><span>${inr(e.lo)} – ${inr(e.hi)}</span></p><hr>
+      <p class="c s">Taxes as applicable. Final quote<br>after your tasting.</p>
+      <p class="c"><span class="stamp">SAMPLE PRICES</span></p>
+      <p class="c b">✦ Shukriya ✦</p>`;
+    const msg = `Hi Taste of Hindustan, my estimate: ${e.t.t} menu for ${bs.g} guests${e.lines.length > 2 ? ", with " + e.lines.slice(2).map(l => l[0].replace(/ × \d+/, "")).join(", ") : ""}. Approx. ${inr(e.lo)} – ${inr(e.hi)}. Can we plan a tasting?`;
+    share.href = wa(msg); share.dataset.msg = msg;
+  };
+  const print = () => {
+    if (busy) return; busy = true; fill();
+    clip.classList.remove("torn"); paper.classList.remove("out", "drag"); paper.style.transform = "";
+    led.classList.add("on");
+    const steps = Math.max(12, Math.round(paper.offsetHeight / 18));
+    paper.style.setProperty("--ps", steps); paper.style.setProperty("--pd", (RM ? .01 : steps * .085) + "s");
+    requestAnimationFrame(() => requestAnimationFrame(() => paper.classList.add("out")));
+    setTimeout(() => { led.classList.remove("on"); busy = false; printed = true; }, RM ? 50 : steps * 85 + 120);
+  };
+  $("[data-print]").addEventListener("click", print);
+  const refresh = () => { if (printed && !busy) { fill(); } };
+  tierSeg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $$("button", tierSeg).forEach(x => x.setAttribute("aria-checked", x === b)); bs.tier = +b.dataset.v; refresh(); });
+  const onBG = v => { bs.g = v; bG.value = v; bOut.textContent = v; bG.style.setProperty("--p", ((v - bG.min) / (bG.max - bG.min) * 100) + "%"); refresh(); };
+  bG.addEventListener("input", () => { onBG(+bG.value); gIn.value = bG.value; onG(); });
+  gIn.addEventListener("input", () => onBG(+gIn.value));
+  addsEl.addEventListener("change", refresh);
+  onBG(st.g);
+  // clicking a menu tier on the card picks it for the bill
+  $$(".tier").forEach((el, i) => { el.style.cursor = "pointer"; el.addEventListener("click", () => { $$("button", tierSeg)[i].click(); }); });
+  // auto-print the first time the printer comes into view
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(print, 500); } }, { threshold: .5 }).observe($("[data-printer]"));
+  // drag the bill down to tear it off
+  let ty0 = null;
+  paper.addEventListener("pointerdown", e => { if (!printed || busy) return; ty0 = e.clientY; paper.classList.add("drag"); paper.setPointerCapture(e.pointerId); });
+  paper.addEventListener("pointermove", e => { if (ty0 == null) return; paper.style.transform = `translateY(${clamp(e.clientY - ty0, 0, 140)}px)`; });
+  const tear = e => {
+    if (ty0 == null) return; const d = e.clientY - ty0; ty0 = null; paper.classList.remove("drag");
+    if (d > 70) { clip.classList.add("torn"); $("[data-pr-hint]").textContent = "Torn off. Print again any time."; printed = false; if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate([10, 30, 10]); }
+    else paper.style.transform = "";
+  };
+  paper.addEventListener("pointerup", tear); paper.addEventListener("pointercancel", tear);
+  $("[data-to-enq]").addEventListener("click", () => {
+    fill(); const sel = $("[name=type]"); if (!sel.value) sel.value = "Wedding or reception";
+    $("[name=guests]").value = bs.g; document.getElementById("enquire").scrollIntoView({ behavior: RM ? "auto" : "smooth" });
+    msg.textContent = "Your estimate will be added to the WhatsApp message.";
+    form.dataset.est = share.dataset.msg;
+  });
 
   /* ================= one loop: jaali, scrub, process line, soft parallax ================= */
   const heroIn = $(".hero-in"), steps = $("[data-steps]"), stepLis = $$("li", steps), mark = $(".wordmark");
