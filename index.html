@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap">
 <link rel="preload" as="image" href="assets/3d/cut/h_mid_facade_night.webp">
-<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/site.css?v=11">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -117,7 +117,7 @@
       <div class="sign" aria-hidden="true"><span>Taste of Hindustan</span></div>
     </div>
     <button class="L hosts" data-depth=".42" aria-label="Say hello to our hosts">
-      <img src="assets/3d/cut/h_char_hosts_idle.webp" alt="Our restaurant manager and head chef welcoming guests" data-poses="assets/3d/cut/h_char_hosts_idle.webp|assets/3d/cut/h_char_hosts_wave.webp|assets/3d/cut/h_char_hosts_welcome.webp">
+      <img src="assets/3d/cut/h_char_hosts_idle.webp" width="438" height="639" alt="Our restaurant manager and head chef welcoming guests" data-poses="assets/3d/cut/h_char_hosts_idle.webp|assets/3d/cut/h_char_hosts_wave.webp|assets/3d/cut/h_char_hosts_welcome.webp">
     </button>
     <div class="L planters" data-depth=".7"><img class="d" src="assets/3d/cut/h_fg_planters_day.webp" alt=""><img class="n" src="assets/3d/cut/h_fg_planters_night.webp" alt=""></div>
     <div class="L lanterns sway" data-depth=".9"><img class="d" src="assets/3d/cut/h_fg_lanterns_day.webp" alt=""><img class="n" src="assets/3d/cut/h_fg_lanterns_night.webp" alt=""></div>
@@ -216,7 +216,7 @@
       <div class="stage">
         <div class="L" data-depth=".06" style="left:0;bottom:0;width:100%"><img class="d" src="assets/3d/cut/s_bg_club_day.webp" alt="Our comedy club stage with a neon sign, brick wall and red curtains" loading="lazy"><img class="n" src="assets/3d/cut/s_bg_club_night.webp" alt="" loading="lazy"></div>
         <div class="neon-glow" aria-hidden="true"></div>
-        <div class="L comic breathe-wrap" data-depth=".2"><img class="breathe" src="assets/3d/cut/s_char_comedian_full.webp" alt="A stand-up comedian with a microphone" loading="lazy"></div>
+        <div class="L comic breathe-wrap" data-depth=".2"><img class="breathe" src="assets/3d/cut/s_char_comedian_full.webp" alt="A stand-up width="164" height="488" comedian with a microphone" loading="lazy"></div>
         <div class="L audience" data-depth=".55"><img src="assets/3d/cut/s_char_audience_b.webp" alt="" loading="lazy"></div>
       </div>
       <div class="spot" aria-hidden="true"></div>
@@ -245,20 +245,22 @@
     </div>
   </div>
   <div class="wrap">
-    <div class="scene banquet rv" data-scene data-fx="steam">
+   <div class="banquet-box rv">
+    <div class="scene banquet" data-scene data-fx="steam">
       <div class="stage">
         <div class="L" data-depth=".05" style="left:0;bottom:0;width:100%"><img class="d" src="assets/3d/cut/b_bg_hall_day.webp" alt="A Mughal banquet hall with chandeliers and carved arches" loading="lazy"><img class="n" src="assets/3d/cut/b_bg_hall_night.webp" alt="" loading="lazy"></div>
         <div class="L tables" data-depth=".22"><img class="d" src="assets/3d/cut/b_mid_tables_day.webp" alt="" loading="lazy"><img class="n" src="assets/3d/cut/b_mid_tables_night.webp" alt="" loading="lazy"></div>
         <button class="L chef" data-depth=".38" aria-label="Lift the handi lid" aria-pressed="false">
-          <img class="chef-idle breathe" src="assets/3d/cut/b_char_chef_idle.webp" alt="Our head chef with a brass handi" loading="lazy">
-          <img class="chef-lid" src="assets/3d/cut/b_char_chef_lid.webp" alt="" loading="lazy">
+          <img class="chef-idle breathe" src="assets/3d/cut/b_char_chef_idle.webp" width="540" height="645" alt="Our head chef with a brass handi" loading="lazy">
+          <img class="chef-lid" src="assets/3d/cut/b_char_chef_lid.webp" width="458" height="649" alt="" loading="lazy">
         </button>
         <div class="L garlands sway-soft" data-depth=".7"><img class="d" src="assets/3d/cut/b_fg_garlands_day.webp" alt="" loading="lazy"><img class="n" src="assets/3d/cut/b_fg_garlands_night.webp" alt="" loading="lazy"></div>
       </div>
       <canvas class="fx" aria-hidden="true"></canvas>
+    </div>
       <div class="occ-card glass" aria-live="polite">
         <div class="occ-pic" data-occ-pic>
-          <figure data-occ-fig="wedding" class="is-on ph"><span>Wedding couple art<br><small>b_char_guests_wedding · needed</small></span></figure>
+          <figure data-occ-fig="wedding" class="is-on occ-ph" title="Placeholder: b_char_guests_wedding art needed"><svg><use href="#i-rings"/></svg></figure>
           <figure data-occ-fig="birthday"><img src="assets/3d/cut/b_char_guests_birthday.webp" alt="Friends celebrating a birthday with cake" loading="lazy"></figure>
           <figure data-occ-fig="corporate"><img src="assets/3d/cut/b_char_guests_corporate.webp" alt="Colleagues toasting at a corporate dinner" loading="lazy"></figure>
         </div>
@@ -268,7 +270,7 @@
           <a class="link" href="#estimate" data-occ-link>Estimate this <svg><use href="#i-arrow"/></svg></a>
         </div>
       </div>
-    </div>
+   </div>
   </div>
 </section>
 
@@ -416,7 +418,7 @@
   <div class="stage">
     <div class="L" data-depth=".06" style="left:0;bottom:0;width:100%"><img class="d" src="assets/3d/cut/f_bg_courtyard_day.webp" alt="" loading="lazy"><img class="n" src="assets/3d/cut/f_bg_courtyard_night.webp" alt="" loading="lazy"></div>
     <div class="L halo" data-depth=".15" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="L fhosts breathe-wrap" data-depth=".3"><img class="breathe" src="assets/3d/cut/f_char_hosts_finale.webp" alt="Two hosts with open arms welcoming you" loading="lazy"></div>
+    <div class="L fhosts breathe-wrap" data-depth=".3"><img class="breathe" src="assets/3d/cut/f_char_hosts_finale.webp" width="1610" height="930" alt="Two hosts with open arms welcoming you" loading="lazy"></div>
   </div>
   <canvas class="fx" aria-hidden="true"></canvas>
   <div class="shade shade-l" aria-hidden="true"></div>
