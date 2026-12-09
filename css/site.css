@@ -60,9 +60,9 @@ html[data-theme=day] .sec .h2 em .w>span{background-image:linear-gradient(100deg
 
 /* ---------- 4. Reveal system (keeps element's own transform via --tf) ---------- */
 .rv{opacity:0;--tf:translate(0,0);transform:var(--tf)}
-.rv.in-view{animation:rUp 1s var(--ease) both;animation-delay:calc(var(--d,0)*1s)}
+.rv.in-view{animation:rUp 1.15s var(--ease) both;animation-delay:calc(var(--d,0)*1s)}
 .rv.done{opacity:1;animation:none;transform:var(--tf)}
-@keyframes rUp{from{opacity:0;transform:translateY(46px) var(--tf)}to{opacity:1;transform:var(--tf)}}
+@keyframes rUp{from{opacity:0;transform:translateY(40px) scale(.985) var(--tf)}60%{opacity:1}to{opacity:1;transform:var(--tf)}}
 
 /* ---------- 5. Buttons, chips, links ---------- */
 .btn{--bh:56px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--bh);padding:0 28px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;letter-spacing:.01em;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s,color .3s;position:relative;isolation:isolate;white-space:nowrap}
@@ -215,6 +215,8 @@ html[data-theme=day] .hero .shade{background:linear-gradient(90deg,rgba(28,18,6,
 
 /* Club scene */
 .scene.club{--fx:.5}.scene.banquet{--fx:.45}.finale{--fx:.6}
+.scene.wipe{--wp:1;clip-path:inset(calc(var(--wp)*7%) calc(var(--wp)*5%) round calc(28px + var(--wp)*30px))}
+.scene.wipe .stage{scale:calc(1 + var(--wp)*.06);transform-origin:50% 100%}
 .scene.club,.scene.banquet{border-radius:28px;aspect-ratio:16/9;box-shadow:var(--shadow);margin-inline:auto}
 .club .comic{left:52.6%;bottom:23.6%;height:50%;transform:translateX(-50%)}
 .club .comic img{height:100%;width:auto;max-width:none}
@@ -583,3 +585,9 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
   .w>span{transform:none}
   .receipt{transform:none}
 }
+
+/* soft motion add-ons */
+.ph-card .ph,.venue-ph,.venue img{transition:transform 1.6s var(--ease)}
+.ph-card.rv:not(.in-view) .ph{transform:scale(1.12)}
+.sec-head,[data-sp]{will-change:auto}
+@media (prefers-reduced-motion:reduce){.scene.wipe{clip-path:none}.scene.wipe .stage{scale:1}}

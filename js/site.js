@@ -218,6 +218,38 @@
   scenes.forEach(s => sceneIO.observe(s.el));
   const heroCopy = $(".hero-copy");
 
+  /* ---------------- Soft scroll parallax (lerped) ----------------
+     [data-sp="k"]: drifts k * distance-from-viewport-centre, eased so it glides.
+     .scene.wipe: opens from a slightly inset window as it scrolls in. */
+  const spEls = RM ? [] : $$("[data-sp]").map(el => ({ el, k: +el.dataset.sp, cur: 0, top: 0, h: 0 }));
+  const wipes = RM ? [] : $$(".scene.wipe").map(el => ({ el, cur: 1 }));
+  const measureSp = () => spEls.forEach(o => {
+    let y = 0, n = o.el; while (n) { y += n.offsetTop; n = n.offsetParent; }
+    o.top = y; o.h = o.el.offsetHeight;
+  });
+  addEventListener("load", measureSp); addEventListener("resize", measureSp); measureSp();
+  new ResizeObserver(measureSp).observe(document.body);
+  const spK = innerWidth < 900 ? .6 : 1;
+  function spTick() {
+    const sy = scrollY, vh = innerHeight;
+    for (const o of spEls) {
+      if (o.top + o.h < sy - 200 || o.top > sy + vh + 200) continue;
+      const d = (o.top + o.h / 2) - (sy + vh / 2);
+      const tgt = clamp(-d * o.k * spK, -90, 90);
+      if (Math.abs(tgt - o.cur) < .05) continue;
+      o.cur = lerp(o.cur, tgt, .09);
+      o.el.style.translate = `0 ${o.cur.toFixed(2)}px`;
+    }
+    for (const w of wipes) {
+      const r = w.el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) continue;
+      const tgt = clamp((r.top - vh * .3) / (vh * .7), 0, 1);
+      if (Math.abs(tgt - w.cur) < .001) continue;
+      w.cur = lerp(w.cur, tgt, .1);
+      w.el.style.setProperty("--wp", w.cur.toFixed(4));
+    }
+  }
+
   /* ---------------- Club spotlight ---------------- */
   const club = $("[data-spot]"), spot = { x: 52, y: 48, tx: 52, ty: 48, r: 22, tr: 22 };
   if (club) {
@@ -255,6 +287,7 @@
       spot.x = lerp(spot.x, spot.tx, .12); spot.y = lerp(spot.y, spot.ty, .12); spot.r = lerp(spot.r, spot.tr, .08);
       club.style.setProperty("--sx", spot.x.toFixed(2) + "%"); club.style.setProperty("--sy", spot.y.toFixed(2) + "%"); club.style.setProperty("--sr", spot.r.toFixed(2));
     }
+    spTick();
     railTick();
     requestAnimationFrame(frame);
   }
