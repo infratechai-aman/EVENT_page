@@ -490,6 +490,59 @@
     form.dataset.est = share.dataset.msg;
   });
 
+
+  /* ================= hero arch slideshow ================= */
+  const slideBox = $("[data-slides]");
+  if (slideBox) {
+    const sl = $$(".hs", slideBox), caps = ["Reception · Mumbai", "Wedding · Pune", "Darbar hall · Mumbai", "Diwali dinner · Pune"];
+    let si = 0;
+    const next = () => {
+      sl[si].classList.remove("on"); si = (si + 1) % sl.length; sl[si].classList.add("on");
+      $("[data-slide-cap]").textContent = caps[si]; $("[data-slide-n]").textContent = `${String(si + 1).padStart(2, "0")} / ${String(sl.length).padStart(2, "0")}`;
+    };
+    if (!RM) setInterval(() => { if (document.visibilityState === "visible" && scrollY < innerHeight) next(); }, 4200);
+  }
+
+  /* ================= hall: city photo follows the city switch ================= */
+  const hallImgs = $$("[data-city-img]"), hallPhoto = $("[data-hall-photo]");
+  $$("[data-city] button").forEach(b => b.addEventListener("click", () => {
+    hallImgs.forEach(i => i.classList.toggle("on", i.dataset.cityImg === b.dataset.v));
+    $("[data-hall-name]").textContent = HALLS[b.dataset.v].name.replace(", ", " · ");
+  }));
+  $("[data-hall-name]").textContent = HALLS.mumbai.name.replace(", ", " · ");
+  const featRes = $("[data-feature-res]");
+  if (featRes) featRes.addEventListener("click", e => { const a = $(".show .act a"); if (a) { e.preventDefault(); window.open(a.href, "_blank", "noopener"); } });
+
+  /* ================= horizontal gallery driven by vertical scroll ================= */
+  const gal = $("[data-gallery]"), gTrack = $("[data-g-track]"), gIts = $$(".g-it", gTrack);
+  let gMax = 0, gCur = 0;
+  const gSize = () => {
+    gMax = Math.max(0, gTrack.scrollWidth - innerWidth);
+    if (!RM) gal.style.setProperty("--gh", (gMax + innerHeight * 1.15) + "px");
+  };
+  addEventListener("resize", gSize); addEventListener("load", gSize); gSize();
+  $$("img", gTrack).forEach(i => i.addEventListener("load", gSize));
+  function galTick() {
+    if (!RM) {
+      const r = gal.getBoundingClientRect(), vh = innerHeight;
+      if (r.bottom > 0 && r.top < vh) {
+        const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+        gCur = lerp(gCur, p, .12);
+        gTrack.style.transform = `translate3d(${(-gCur * gMax).toFixed(1)}px,0,0)`;
+        gal.style.setProperty("--gp", gCur.toFixed(4));
+        const n = Math.min(gIts.length, Math.floor(gCur * gIts.length) + 1);
+        $("[data-g-n]").textContent = String(n).padStart(2, "0");
+        // each photo drifts a little inside its frame
+        gIts.forEach(f => { const fr = f.getBoundingClientRect(); const d = (fr.left + fr.width / 2 - innerWidth / 2) / innerWidth; f.style.setProperty("--gx", (d * -6).toFixed(2) + "%"); });
+      }
+      // hall photo parallax
+      const hr = hallPhoto.getBoundingClientRect();
+      if (hr.bottom > 0 && hr.top < vh) hallPhoto.style.setProperty("--hy", (-((hr.top + hr.height / 2) / vh) * 8).toFixed(2) + "%");
+    }
+    requestAnimationFrame(galTick);
+  }
+  requestAnimationFrame(galTick);
+
   /* ================= one loop: jaali, scrub, process line, soft parallax ================= */
   const heroIn = $(".hero-in"), steps = $("[data-steps]"), stepLis = $$("li", steps), mark = $(".wordmark");
   let sy = scrollY, sCur = scrollY;

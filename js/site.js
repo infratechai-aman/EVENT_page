@@ -384,6 +384,14 @@
     addEventListener("resize", setEmit);
   }
 
+  /* ---------------- Lazy clips: load near view, play only while visible ---------------- */
+  const clipIO = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!RM) v.play().catch(() => {}); }
+    else if (v.src) v.pause();
+  }), { rootMargin: "150px 0px" });
+  $$("video[data-lazy-v]").forEach(v => clipIO.observe(v));
+
   /* ---------------- Reel: video loads and plays only while on screen ---------------- */
   $$("[data-reel]").forEach(fig => {
     const v = $("video", fig), snd = $(".reel-sound", fig);
