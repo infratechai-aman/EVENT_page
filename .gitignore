@@ -1,0 +1,10 @@
+# raw AI renders and dev composites (kept locally)
+assets/3d/drafts/
+assets/3d/preview/
+# local tooling
+.claude/
+SKILL.md
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
